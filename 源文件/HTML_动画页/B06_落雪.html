@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元旦 2027 · 落雪</title>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/three.min.js"></script>
+<style>
+  html,body{margin:0;padding:0;background:#0A0F1C;}
+  #stage{width:100vw;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;}
+  #poster{position:relative;width:min(74vw,calc((100vh - 96px) * 2 / 3));aspect-ratio:2/3;box-shadow:0 30px 90px rgba(0,0,0,.65);overflow:hidden;background:#0A0F1C;}
+  #poster canvas,#poster svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  #bar{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;gap:14px;align-items:center;justify-content:center;font:13px/1 'Noto Serif SC',serif;color:#b9b0a0;background:rgba(8,10,16,.86);backdrop-filter:blur(8px);letter-spacing:.18em;}#bar button{font:inherit;letter-spacing:.18em;color:#EDE6D8;background:transparent;border:1px solid #55606E;padding:8px 20px;cursor:pointer;border-radius:2px;}#bar button:hover{background:#EDE6D8;color:#0A0F1C;}
+  @media print{ @page{size:20cm 30cm;margin:0;} #bar{display:none;} #stage{padding:0;display:block;}
+    #poster{width:20cm;height:30cm;box-shadow:none;} }
+</style>
+</head>
+<body>
+<div id="stage"><div id="poster">
+  <canvas id="gl"></canvas>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 3000">
+  <g id="steps" class="a"><ellipse cx="1506.9" cy="2634.5" rx="14.8" ry="23.7" fill="#4A6288" opacity="0.95" transform="rotate(-40.2 1506.9 2634.5)"/><ellipse cx="1501.1" cy="2627.4" rx="14.1" ry="22.5" fill="#4A6288" opacity="0.92" transform="rotate(-41.3 1501.1 2627.4)"/><ellipse cx="1441.9" cy="2562.5" rx="13.4" ry="21.4" fill="#4A6288" opacity="0.90" transform="rotate(-44.0 1441.9 2562.5)"/><ellipse cx="1430.0" cy="2550.3" rx="12.6" ry="20.2" fill="#4A6288" opacity="0.87" transform="rotate(-47.6 1430.0 2550.3)"/><ellipse cx="1361.5" cy="2491.2" rx="11.9" ry="19.1" fill="#4A6288" opacity="0.84" transform="rotate(-51.6 1361.5 2491.2)"/><ellipse cx="1337.7" cy="2473.0" rx="11.2" ry="17.9" fill="#4A6288" opacity="0.81" transform="rotate(-55.4 1337.7 2473.0)"/><ellipse cx="1256.2" cy="2419.6" rx="10.5" ry="16.8" fill="#4A6288" opacity="0.79" transform="rotate(-58.7 1256.2 2419.6)"/><ellipse cx="1216.8" cy="2396.4" rx="9.8" ry="15.6" fill="#4A6288" opacity="0.76" transform="rotate(-61.3 1216.8 2396.4)"/><ellipse cx="1123.7" cy="2347.3" rx="9.0" ry="14.5" fill="#4A6288" opacity="0.73" transform="rotate(-63.3 1123.7 2347.3)"/><ellipse cx="1069.3" cy="2320.6" rx="8.3" ry="13.3" fill="#4A6288" opacity="0.71" transform="rotate(-64.7 1069.3 2320.6)"/><ellipse cx="969.4" cy="2274.2" rx="7.6" ry="12.2" fill="#4A6288" opacity="0.68" transform="rotate(-65.6 969.4 2274.2)"/><ellipse cx="905.2" cy="2245.3" rx="6.9" ry="11.0" fill="#4A6288" opacity="0.65" transform="rotate(-65.9 905.2 2245.3)"/><ellipse cx="806.1" cy="2200.8" rx="6.2" ry="9.9" fill="#4A6288" opacity="0.62" transform="rotate(-65.6 806.1 2200.8)"/><ellipse cx="739.4" cy="2170.3" rx="5.5" ry="8.7" fill="#4A6288" opacity="0.60" transform="rotate(-64.9 739.4 2170.3)"/><ellipse cx="661.5" cy="2130.0" rx="4.7" ry="7.6" fill="#4A6288" opacity="0.57" transform="rotate(90.0 661.5 2130.0)"/></g>
+<g id="words" class="a" fill="#F2F5FA" opacity=".94"><path d="M864.24 858.61H1095.66L1110.10 840.50Q1110.10 840.50 1112.82 842.58Q1115.55 844.66 1119.57 848.01Q1123.59 851.36 1128.22 855.19Q1132.86 859.02 1136.68 862.48Q1135.48 867.28 1128.77 867.28H866.92ZM896.47 784.92H1066.35L1080.19 767.52Q1080.19 767.52 1082.76 769.58Q1085.33 771.65 1089.47 774.83Q1093.61 778.02 1097.95 781.80Q1102.28 785.59 1106.08 789.06Q1104.88 793.86 1098.47 793.86H898.87ZM1022.79 863.36H1039.22Q1039.22 866.33 1039.22 868.81Q1039.22 871.30 1039.22 873.15V1001.53Q1039.22 1005.68 1041.57 1007.30Q1043.91 1008.92 1053.11 1008.92H1083.28Q1094.30 1008.92 1101.88 1008.78Q1109.46 1008.65 1113.00 1008.35Q1115.46 1008.08 1116.57 1007.04Q1117.67 1006.01 1118.36 1003.82Q1119.65 1000.79 1121.12 993.38Q1122.60 985.96 1124.26 975.88Q1125.92 965.79 1127.34 955.26H1131.70L1132.33 1005.71Q1136.93 1007.13 1138.39 1008.89Q1139.85 1010.65 1139.85 1013.45Q1139.85 1017.26 1135.65 1019.71Q1131.44 1022.17 1119.41 1023.12Q1107.37 1024.07 1083.59 1024.07H1050.67Q1039.30 1024.07 1033.27 1022.28Q1027.25 1020.49 1025.02 1016.34Q1022.79 1012.19 1022.79 1005.09ZM951.05 863.63H969.60Q968.10 896.64 962.88 922.83Q957.67 949.02 946.04 969.49Q934.41 989.97 914.36 1005.71Q894.32 1021.45 862.85 1033.61L860.83 1029.01Q888.17 1015.01 905.37 998.68Q922.58 982.34 932.32 962.48Q942.06 942.62 946.15 918.19Q950.23 893.77 951.05 863.63Z"/><path d="M1072.38 1270.26V1279.20H922.27V1270.26ZM1074.00 1190.80V1199.74H921.18V1190.80ZM930.95 1298.14Q930.95 1299.18 929.22 1300.62Q927.48 1302.07 924.50 1303.15Q921.51 1304.24 917.62 1304.24H914.79V1111.11V1102.05L932.54 1111.11H1074.22V1120.06H930.95ZM1064.16 1111.11 1074.22 1100.05 1096.44 1117.40Q1095.21 1119.20 1091.55 1120.73Q1087.88 1122.25 1083.38 1123.15V1294.54Q1083.36 1295.47 1081.01 1297.10Q1078.66 1298.73 1075.54 1299.90Q1072.42 1301.08 1069.48 1301.08H1067.16V1111.11ZM1111.06 1316.60Q1111.06 1316.60 1113.66 1318.70Q1116.26 1320.79 1120.34 1324.02Q1124.42 1327.24 1128.81 1330.94Q1133.20 1334.63 1137.06 1338.13Q1136.12 1342.93 1129.14 1342.93H868.04L865.38 1333.98H1096.78Z"/></g>
+<g id="top" class="a" fill="#E8EEF8">
+      <text x="200" y="210" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="500" font-size="46" letter-spacing="34">元旦</text>
+      <text x="1800" y="210" text-anchor="end" font-family="'Playfair Display',Georgia,serif" font-size="30" letter-spacing="14" opacity=".72">NEW YEAR&#8217;S DAY</text>
+    </g>
+<line id="bl" class="a" x1="200" y1="2700" x2="1800" y2="2700" stroke="#1C2740" stroke-width="2" opacity=".35"/>
+<g id="foot" class="a" fill="#1C2740">
+      <text x="200" y="2790" font-family="'Playfair Display',Georgia,serif" font-weight="400" font-size="78" letter-spacing="6">2027.01.01</text>
+      <text x="1800" y="2790" text-anchor="end" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-size="36" letter-spacing="10" opacity=".8">星期五 · 丙午年十一月廿四</text>
+    </g>
+  </svg>
+</div></div>
+<div id="bar">
+  <span>B06 落雪 · Three.js WebGL · 20×30cm · 300dpi · RGB</span>
+  <button id="replay">重播</button>
+  <button id="print">打印 / 存 PDF</button>
+</div>
+<script>
+(function(){
+  var canvas=document.getElementById('gl');
+  var poster=document.getElementById('poster');
+  var W=poster.clientWidth||2362, H=poster.clientHeight||3543;
+  var renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true, preserveDrawingBuffer:true});
+  renderer.setPixelRatio(1);
+  renderer.setSize(W,H,false);
+  var scene=new THREE.Scene();
+  var camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  var mat=new THREE.ShaderMaterial({
+    uniforms:{ uTime:{value:0.0} },
+    vertexShader:'\nvarying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }\n',
+    fragmentShader:'\nprecision highp float;\nvarying vec2 vUv;\nuniform float uTime;\n\nfloat hash(vec2 p){\n  p = fract(p*vec2(123.34, 456.21));\n  p += dot(p, p+45.32);\n  return fract(p.x*p.y);\n}\n\n// 一层雪：grid 分格，每格一个雪花，带下落与横向漂移\nfloat snowLayer(vec2 uv, float grid, float speed, float size, float seed){\n  vec2 g = uv * grid;\n  g.y += uTime * speed;\n  g.x += sin(uTime*0.6 + g.y*0.6 + seed) * 0.18;\n  vec2 id = floor(g);\n  vec2 f  = fract(g) - 0.5;\n  float r = hash(id + seed);\n  if(r < 0.55) return 0.0;                       // 不是每格都有雪\n  vec2 off = vec2(hash(id+seed*1.7)-0.5, hash(id+seed*2.3)-0.5) * 0.6;\n  float d = length(f - off);\n  float s = size * (0.55 + 0.9*hash(id+seed*3.1));\n  return smoothstep(s, s*0.25, d);\n}\n\n// 雪坡轮廓\nfloat hill(float x, float base, float amp, float f, float ph){\n  return base + amp*(0.62*sin(x*f+ph) + 0.38*sin(x*f*2.3+ph*1.7));\n}\n\nvoid main(){\n  vec2 uv = vUv;\n  float y = 1.0 - uv.y;\n\n  // ── 夜空：深靛 → 底部一线暖光 ──\n  vec3 top  = vec3(0.028, 0.040, 0.085);\n  vec3 mid  = vec3(0.070, 0.105, 0.185);\n  vec3 low  = vec3(0.130, 0.170, 0.255);\n  vec3 col = mix(low, mid, smoothstep(0.0, 0.45, y));\n  col = mix(col, top, smoothstep(0.35, 1.0, y));\n  // 底部屋灯的暖光\n  col += vec3(0.90, 0.52, 0.24) * exp(-y*7.5) * 0.30;\n  col += vec3(1.00, 0.72, 0.42) * exp(-y*26.0) * 0.22;\n\n  // ── 雪：三层 ──\n  float s = 0.0;\n  s += snowLayer(uv, 46.0, 0.050, 0.040, 1.0) * 0.95;   // 远：细密\n  s += snowLayer(uv, 26.0, 0.075, 0.055, 2.0) * 0.85;   // 中\n  s += snowLayer(uv, 14.0, 0.105, 0.075, 3.0) * 0.55;   // 近：大而虚\n  // 近处雪加一点失焦的柔边\n  float soft = snowLayer(uv + vec2(0.003,0.0), 14.0, 0.105, 0.075, 3.0) * 0.25;\n\n  // ── 雪坡：三层，夜色里的蓝白 ──\n  float h1 = hill(uv.x, 0.305, 0.020, 5.2, 0.4);\n  float h2 = hill(uv.x, 0.238, 0.024, 4.1, 2.1);\n  float h3 = hill(uv.x, 0.165, 0.028, 3.3, 4.0);\n  vec3 sc1 = mix(vec3(0.30,0.37,0.52), vec3(0.44,0.52,0.68), smoothstep(h1, h1-0.10, uv.y));\n  vec3 sc2 = mix(vec3(0.50,0.59,0.74), vec3(0.66,0.74,0.86), smoothstep(h2, h2-0.10, uv.y));\n  vec3 sc3 = mix(vec3(0.70,0.78,0.89), vec3(0.86,0.91,0.96), smoothstep(h3, h3-0.12, uv.y));\n  col = mix(col, sc1, 1.0 - smoothstep(h1-0.004, h1, uv.y));\n  col = mix(col, sc2, 1.0 - smoothstep(h2-0.004, h2, uv.y));\n  col = mix(col, sc3, 1.0 - smoothstep(h3-0.004, h3, uv.y));\n  // 屋灯在近处雪面上的一点暖反射\n  col += vec3(0.95,0.60,0.32) * exp(-y*9.0) * 0.10 * (1.0 - smoothstep(h3-0.004, h3, uv.y));\n\n  col += vec3(0.94, 0.96, 1.0) * (s + soft);\n\n  // 胶片颗粒\n  float g = hash(uv*vec2(1600.0,2400.0) + uTime);\n  col += (g-0.5)*0.034;\n\n  vec2 q = uv - 0.5;\n  col *= 1.0 - dot(q,q)*0.48;\n\n  gl_FragColor = vec4(col, 1.0);\n}\n'
+  });
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), mat));
+  renderer.render(scene,camera);
+  if(!window.gsap) return;
+  gsap.config({nullTargetWarn:false});
+  var tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  
+  var tt=0;
+  gsap.ticker.add(function(){ tt+=0.016; mat.uniforms.uTime.value=tt; renderer.render(scene,camera); });
+  tl.from('#poster #words',{opacity:0, y:30, duration:1.6, ease:'power3.out'})
+    .from('#poster #steps',{opacity:0, duration:2.2, ease:'power1.inOut'}, '-=1.2')
+    .from('#poster #top',  {opacity:0, y:-20, duration:1.2}, '-=1.6')
+    .from('#poster #bl',   {scaleX:0, transformOrigin:'0% 50%', duration:1.2}, '-=1.0')
+    .from('#poster #foot', {opacity:0, y:24, duration:1.2}, '-=0.9');
+
+  document.getElementById('replay').onclick=function(){tl.restart();};
+  document.getElementById('print').onclick=function(){window.print();};
+  setTimeout(function(){ if(tl.progress()<1) tl.progress(1); },7000);
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) tl.progress(1);
+})();
+</script>
+</body>
+</html>

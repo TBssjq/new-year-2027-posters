@@ -1,0 +1,12 @@
+# 重建产物（build.py / shoot.ps1 生成）
+源码/out/
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

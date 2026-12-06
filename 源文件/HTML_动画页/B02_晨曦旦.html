@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元旦 2027 · 晨曦旦</title>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/three.min.js"></script>
+<style>
+  html,body{margin:0;padding:0;background:#0E1628;}
+  #stage{width:100vw;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;}
+  #poster{position:relative;width:min(74vw,calc((100vh - 96px) * 2 / 3));aspect-ratio:2/3;box-shadow:0 30px 90px rgba(0,0,0,.65);overflow:hidden;background:#0E1628;}
+  #poster canvas,#poster svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  #bar{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;gap:14px;align-items:center;justify-content:center;font:13px/1 'Noto Serif SC',serif;color:#b9b0a0;background:rgba(8,12,20,.86);backdrop-filter:blur(8px);letter-spacing:.18em;}#bar button{font:inherit;letter-spacing:.18em;color:#EDE6D8;background:transparent;border:1px solid #55606E;padding:8px 20px;cursor:pointer;border-radius:2px;}#bar button:hover{background:#EDE6D8;color:#0B1528;}
+  @media print{ @page{size:20cm 30cm;margin:0;} #bar{display:none;} #stage{padding:0;display:block;}
+    #poster{width:20cm;height:30cm;box-shadow:none;} }
+</style>
+</head>
+<body>
+<div id="stage"><div id="poster">
+  <canvas id="gl"></canvas>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 3000">
+  <g id="top" class="a" fill="#FFFFFF">
+      <text x="200" y="210" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="500" font-size="46" letter-spacing="34">元旦</text>
+      <text x="1800" y="210" text-anchor="end" font-family="'Playfair Display',Georgia,serif" font-size="30" letter-spacing="14" opacity=".78">NEW YEAR&#8217;S DAY</text>
+    </g>
+<g class="a" opacity=".82" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="300" font-size="46" fill="#FFFFFF" text-anchor="middle"><text x="200" y="520.0">海</text><text x="200" y="582.56">日</text><text x="200" y="645.12">生</text><text x="200" y="707.6800000000001">残</text><text x="200" y="770.24">夜</text></g>
+<g class="a" opacity=".82" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="300" font-size="46" fill="#FFFFFF" text-anchor="middle"><text x="270" y="580.0">江</text><text x="270" y="642.56">春</text><text x="270" y="705.12">入</text><text x="270" y="767.6800000000001">旧</text><text x="270" y="830.24">年</text></g>
+<line id="bl" class="a" x1="200" y1="2640" x2="1800" y2="2640" stroke="#FFFFFF" stroke-width="2" opacity=".4"/>
+<g id="foot" class="a" fill="#FFFFFF">
+      <text x="200" y="2740" font-family="'Playfair Display',Georgia,serif" font-weight="400" font-size="82" letter-spacing="6">2027.01.01</text>
+      <text x="200" y="2812" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-size="36" letter-spacing="10" opacity=".8">星期五 · 丙午年十一月廿四</text>
+      <text x="1800" y="2740" text-anchor="end" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="300" font-size="44" letter-spacing="20">旦</text>
+      <text x="1800" y="2812" text-anchor="end" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-size="32" letter-spacing="12" opacity=".7">日出地平线</text>
+    </g>
+  </svg>
+</div></div>
+<div id="bar">
+  <span>B02 晨曦旦 · Three.js WebGL · 20×30cm · 300dpi · RGB</span>
+  <button id="replay">重播</button>
+  <button id="print">打印 / 存 PDF</button>
+</div>
+<script>
+(function(){
+  var canvas=document.getElementById('gl');
+  var poster=document.getElementById('poster');
+  var W=poster.clientWidth||2362, H=poster.clientHeight||3543;
+  var renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true, preserveDrawingBuffer:true});
+  renderer.setPixelRatio(1);
+  renderer.setSize(W,H,false);
+  var scene=new THREE.Scene();
+  var camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  var mat=new THREE.ShaderMaterial({
+    uniforms:{
+      uTime:{value:0.0},
+      uSun:{value:new THREE.Vector2(0.5, 0.45499999999999996)},
+      uAspect:{value:2.0/3.0},
+      uHz:{value:0.52}
+    },
+    vertexShader:'\nvarying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }\n',
+    fragmentShader:'\nprecision highp float;\nvarying vec2 vUv;\nuniform float uTime;\nuniform vec2  uSun;\nuniform float uAspect;\nuniform float uHz;\n\nfloat hash(vec2 p){\n  p = fract(p*vec2(123.34, 456.21));\n  p += dot(p, p+45.32);\n  return fract(p.x*p.y);\n}\nfloat noise(vec2 p){\n  vec2 i=floor(p), f=fract(p);\n  f=f*f*(3.0-2.0*f);\n  float a=hash(i), b=hash(i+vec2(1.0,0.0)), c=hash(i+vec2(0.0,1.0)), d=hash(i+vec2(1.0,1.0));\n  return mix(mix(a,b,f.x), mix(c,d,f.x), f.y);\n}\nfloat fbm(vec2 p){\n  float v=0.0, a=0.5;\n  for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.03; a*=0.5; }\n  return v;\n}\n\nvoid main(){\n  vec2 uv = vUv;\n  float y = 1.0 - uv.y;\n  float hz = uHz;\n\n  // ── 天空：夜蓝 → 藕紫 → 蜜桃 → 暖金 ──\n  vec3 top   = vec3(0.055, 0.085, 0.170);\n  vec3 upper = vec3(0.210, 0.190, 0.300);\n  vec3 mid   = vec3(0.640, 0.380, 0.340);\n  vec3 warm  = vec3(0.960, 0.620, 0.360);\n  vec3 glow  = vec3(1.000, 0.820, 0.520);\n\n  float t = clamp((y-hz)/(1.0-hz), 0.0, 1.0);\n  vec3 sky = mix(warm, mid, smoothstep(0.0, 0.26, t));\n  sky = mix(sky, upper, smoothstep(0.18, 0.62, t));\n  sky = mix(sky, top, smoothstep(0.50, 1.0, t));\n  sky += glow * exp(-t*13.0) * 0.30;\n\n  // 高空卷云：横向拉长的 fbm，只在上半部\n  float cl = fbm(vec2(uv.x*1.8 + uTime*0.012, y*9.0));\n  cl = smoothstep(0.50, 0.80, cl);\n  sky = mix(sky, sky*0.62 + vec3(0.34,0.24,0.30)*0.50, cl*0.50*smoothstep(0.10, 0.55, t));\n\n  // ── 太阳：半露在地平线上 ──\n  vec2 d = (uv - uSun) * vec2(uAspect, 1.0);\n  float r = length(d);\n  float R = 0.068;\n  float disc = smoothstep(R, R-0.0025, r);\n  vec3 sunc = mix(vec3(1.0,0.98,0.90), vec3(1.0,0.70,0.34), smoothstep(0.0, R, r));\n  sky = mix(sky, sunc, disc);\n  sky += vec3(1.0,0.56,0.26) * exp(-r*8.5) * 0.30;\n  sky += vec3(1.0,0.80,0.50) * exp(-r*24.0) * 0.20;\n\n  // ── 海面 ──\n  vec3 col = sky;\n  if(y < hz){\n    float k = (hz - y)/hz;                 // 0 在地平线 → 1 在底部\n    vec3 sea = mix(vec3(0.560,0.300,0.220), vec3(0.030,0.048,0.085), smoothstep(0.0, 0.66, k));\n    // 太阳倒影：一条随波纹抖动的光带\n    float rx = (uv.x - uSun.x) * uAspect;\n    float band = exp(-rx*rx*30.0);\n    float rip = fbm(vec2(uv.x*11.0, y*110.0 + uTime*0.25));\n    sea += vec3(1.0,0.70,0.36) * band * (0.30 + 0.70*rip) * (1.0 - k*0.70);\n    // 远处细碎的波光\n    float sp = smoothstep(0.70, 0.94, fbm(vec2(uv.x*18.0, y*190.0)));\n    sea += vec3(0.96,0.66,0.42) * sp * 0.14 * (1.0-k);\n    col = sea;\n    // 海天交界压一道暗线\n    col *= mix(0.62, 1.0, smoothstep(0.0, 0.010, k));\n  }\n\n  // 胶片颗粒\n  float g = hash(uv*vec2(1600.0,2400.0) + uTime);\n  col += (g-0.5)*0.042;\n\n  // 暗角\n  vec2 q = uv - 0.5;\n  col *= 1.0 - dot(q,q)*0.52;\n\n  gl_FragColor = vec4(pow(col, vec3(0.96)), 1.0);\n}\n'
+  });
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), mat));
+  renderer.render(scene,camera);
+  if(!window.gsap) return;
+  gsap.config({nullTargetWarn:false});
+  var tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  
+  var tt=0;
+  gsap.ticker.add(function(){ tt+=0.005; mat.uniforms.uTime.value=tt; renderer.render(scene,camera); });
+  tl.from('#poster #top',  {opacity:0, y:-20, duration:1.2})
+    .from('#poster #bl',   {scaleX:0, transformOrigin:'0% 50%', duration:1.2}, '-=0.6')
+    .from('#poster #foot', {opacity:0, y:24, duration:1.2}, '-=0.7');
+
+  document.getElementById('replay').onclick=function(){tl.restart();};
+  document.getElementById('print').onclick=function(){window.print();};
+  setTimeout(function(){ if(tl.progress()<1) tl.progress(1); },7000);
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) tl.progress(1);
+})();
+</script>
+</body>
+</html>

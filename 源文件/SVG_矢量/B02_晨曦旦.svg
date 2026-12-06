@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="20cm" height="30cm" viewBox="0 0 2000 3000">
+<rect width="2000" height="3000" fill="#0E1628"/>
+<g id="top" fill="#FFFFFF">
+      <text x="200" y="210" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="500" font-size="46" letter-spacing="34">元旦</text>
+      <text x="1800" y="210" text-anchor="end" font-family="'Playfair Display',Georgia,serif" font-size="30" letter-spacing="14" opacity=".78">NEW YEAR&#8217;S DAY</text>
+    </g>
+<g opacity=".82" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="300" font-size="46" fill="#FFFFFF" text-anchor="middle"><text x="200" y="520.0">海</text><text x="200" y="582.56">日</text><text x="200" y="645.12">生</text><text x="200" y="707.6800000000001">残</text><text x="200" y="770.24">夜</text></g>
+<g opacity=".82" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="300" font-size="46" fill="#FFFFFF" text-anchor="middle"><text x="270" y="580.0">江</text><text x="270" y="642.56">春</text><text x="270" y="705.12">入</text><text x="270" y="767.6800000000001">旧</text><text x="270" y="830.24">年</text></g>
+<line id="bl" x1="200" y1="2640" x2="1800" y2="2640" stroke="#FFFFFF" stroke-width="2" opacity=".4"/>
+<g id="foot" fill="#FFFFFF">
+      <text x="200" y="2740" font-family="'Playfair Display',Georgia,serif" font-weight="400" font-size="82" letter-spacing="6">2027.01.01</text>
+      <text x="200" y="2812" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-size="36" letter-spacing="10" opacity=".8">星期五 · 丙午年十一月廿四</text>
+      <text x="1800" y="2740" text-anchor="end" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="300" font-size="44" letter-spacing="20">旦</text>
+      <text x="1800" y="2812" text-anchor="end" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-size="32" letter-spacing="12" opacity=".7">日出地平线</text>
+    </g>
+</svg>

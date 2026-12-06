@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="20cm" height="30cm" viewBox="0 0 2000 3000">
+<defs><clipPath id="above"><rect x="0" y="0" width="2000" height="1269"/></clipPath></defs>
+<defs>
+  <!-- 酒红地：中心略亮，四周沉下去 -->
+  <radialGradient id="bg" cx="44%", cy="34%" r="92%">
+    <stop offset="0"   stop-color="#7A231C"/>
+    <stop offset=".45" stop-color="#5E1A16"/>
+    <stop offset="1"   stop-color="#3E100E"/>
+  </radialGradient>
+  <!-- 墨：带一点暖，不是纯黑 -->
+  <linearGradient id="ink" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0"   stop-color="#1E0C0B"/>
+    <stop offset="1"   stop-color="#0C0505"/>
+  </linearGradient>
+  <!-- 箔金：横向有明暗变化，像烫金 -->
+  <linearGradient id="foil" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0"    stop-color="#C8A96A"/>
+    <stop offset=".28"  stop-color="#E6D2A0"/>
+    <stop offset=".52"  stop-color="#C8A96A"/>
+    <stop offset=".76"  stop-color="#E6D2A0"/>
+    <stop offset="1"    stop-color="#C8A96A"/>
+  </linearGradient>
+  <radialGradient id="sungold" cx="42%", cy="38%" r="68%">
+    <stop offset="0"   stop-color="#F4E4B8"/>
+    <stop offset=".55" stop-color="#E6D2A0"/>
+    <stop offset="1"   stop-color="#C8A96A"/>
+  </radialGradient>
+  <filter id="turb1101" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="1101" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.75 -0.26"/>
+  </filter>
+  <pattern id="grain1101" width="520" height="520" patternUnits="userSpaceOnUse">
+    <rect width="520" height="520" filter="url(#turb1101)"/>
+  </pattern>
+  <radialGradient id="vig" cx="48%" cy="40%" r="88%">
+    <stop offset=".54" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000000" stop-opacity=".42"/>
+  </radialGradient>
+</defs>
+<rect width="2000" height="3000" fill="url(#bg)"/>
+<path id="yuan" d="M1642.20 1084.00H353.40L339.00 1033.60H1311.00L1447.80 860.80Q1447.80 860.80 1533.30 925.60Q1618.80 990.40 1694.40 1055.20Q1683.60 1084.00 1642.20 1084.00ZM1786.20 1949.80 1791.60 2237.80Q1840.20 2259.40 1856.40 2284.60Q1872.60 2309.80 1872.60 2349.40Q1872.60 2426.80 1792.50 2466.40Q1712.40 2506.00 1491.00 2506.00H1332.60Q1257.00 2506.00 1207.50 2496.10Q1158.00 2486.20 1130.10 2461.90Q1102.20 2437.60 1091.40 2394.40Q1080.60 2351.20 1080.60 2284.60V1537.60H891.60Q880.80 1775.20 812.40 1975.90Q744.00 2176.60 582.90 2326.00Q421.80 2475.40 135.60 2560.00L128.40 2543.80Q412.80 2356.60 507.30 2099.20Q601.80 1841.80 596.40 1537.60H169.80L155.40 1487.20H1447.80L1588.20 1303.60Q1588.20 1303.60 1676.40 1372.90Q1764.60 1442.20 1843.80 1508.80Q1831.20 1537.60 1789.80 1537.60H1347.00V1582.60V2214.40Q1347.00 2257.60 1401.00 2252.20H1523.40Q1577.40 2252.20 1617.00 2250.40Q1653.00 2250.40 1663.80 2221.60Q1703.40 2153.20 1768.20 1949.80Z" fill="url(#ink)"/>
+<rect id="hz" x="-20" y="1266" width="2040" height="6" fill="url(#foil)"/>
+<g id="sun">
+      <g clip-path="url(#above)">
+        <circle cx="1560" cy="1269" r="92" fill="url(#sungold)"/>
+      </g>
+    </g>
+<g id="top" fill="#E6D2A0">
+      <text x="200" y="214" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="500" font-size="46" letter-spacing="34">元旦</text>
+      <text x="1800" y="214" text-anchor="end" font-family="'Playfair Display',Georgia,serif" font-size="30" letter-spacing="14" opacity=".75">NEW YEAR&#8217;S DAY</text>
+    </g>
+<g opacity=".82" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="300" font-size="46" fill="#E6D2A0" text-anchor="middle"><text x="1590" y="360.0">海</text><text x="1590" y="422.56">日</text><text x="1590" y="485.12">生</text><text x="1590" y="547.6800000000001">残</text><text x="1590" y="610.24">夜</text></g>
+<g opacity=".82" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="300" font-size="46" fill="#E6D2A0" text-anchor="middle"><text x="1664" y="428.0">江</text><text x="1664" y="490.56">春</text><text x="1664" y="553.12">入</text><text x="1664" y="615.6800000000001">旧</text><text x="1664" y="678.24">年</text></g>
+<line id="bl" x1="200" y1="2640" x2="1800" y2="2640" stroke="#C8A96A" stroke-width="2" opacity=".45"/>
+<g id="foot" fill="#E6D2A0">
+      <text x="200" y="2740" font-family="'Playfair Display',Georgia,serif" font-weight="400" font-size="82" letter-spacing="6">2027.01.01</text>
+      <text x="200" y="2812" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-size="36" letter-spacing="10" opacity=".8">星期五 · 丙午年十一月廿四</text>
+      <text x="1800" y="2740" text-anchor="end" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="300" font-size="44" letter-spacing="20">新岁启封</text>
+      <text x="1800" y="2812" text-anchor="end" font-family="'Playfair Display',Georgia,serif" font-size="28" letter-spacing="12" opacity=".65">THE FIRST DAY</text>
+    </g>
+<rect width="2000" height="3000" fill="url(#grain1101)" opacity=".45" style="mix-blend-mode:multiply"/>
+<rect width="2000" height="3000" fill="url(#vig)"/>
+</svg>

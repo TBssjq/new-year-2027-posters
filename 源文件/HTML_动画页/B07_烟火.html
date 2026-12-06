@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元旦 2027 · 烟火</title>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/three.min.js"></script>
+<style>
+  html,body{margin:0;padding:0;background:#0A0C18;}
+  #stage{width:100vw;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;}
+  #poster{position:relative;width:min(74vw,calc((100vh - 96px) * 2 / 3));aspect-ratio:2/3;box-shadow:0 30px 90px rgba(0,0,0,.65);overflow:hidden;background:#0A0C18;}
+  #poster canvas,#poster svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  #bar{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;gap:14px;align-items:center;justify-content:center;font:13px/1 'Noto Serif SC',serif;color:#b9b0a0;background:rgba(8,9,14,.86);backdrop-filter:blur(8px);letter-spacing:.18em;}#bar button{font:inherit;letter-spacing:.18em;color:#EDE6D8;background:transparent;border:1px solid #55606E;padding:8px 20px;cursor:pointer;border-radius:2px;}#bar button:hover{background:#EDE6D8;color:#0A0C18;}
+  @media print{ @page{size:20cm 30cm;margin:0;} #bar{display:none;} #stage{padding:0;display:block;}
+    #poster{width:20cm;height:30cm;box-shadow:none;} }
+</style>
+</head>
+<body>
+<div id="stage"><div id="poster">
+  <canvas id="gl"></canvas>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 3000">
+  <g id="words" class="a" fill="#F6EEDF" opacity=".94">
+<g fill="#F6EEDF"><path d="M384.72 2076.58H215.75L213.86 2069.97H341.30L359.24 2047.32Q359.24 2047.32 370.45 2055.81Q381.66 2064.31 391.57 2072.80Q390.15 2076.58 384.72 2076.58ZM403.60 2190.10 404.31 2227.86Q410.68 2230.69 412.81 2233.99Q414.93 2237.30 414.93 2242.49Q414.93 2252.64 404.43 2257.83Q393.93 2263.02 364.90 2263.02H344.13Q334.22 2263.02 327.73 2261.72Q321.24 2260.42 317.58 2257.24Q313.92 2254.05 312.51 2248.39Q311.09 2242.72 311.09 2233.99V2136.05H286.31Q284.90 2167.20 275.93 2193.52Q266.96 2219.83 245.84 2239.42Q224.72 2259.01 187.19 2270.10L186.25 2267.98Q223.54 2243.43 235.93 2209.68Q248.32 2175.94 247.61 2136.05H191.68L189.79 2129.44H359.24L377.64 2105.37Q377.64 2105.37 389.21 2114.46Q400.77 2123.54 411.16 2132.28Q409.50 2136.05 404.08 2136.05H346.02V2141.95V2224.79Q346.02 2230.45 353.10 2229.74H369.15Q376.23 2229.74 381.42 2229.51Q386.14 2229.51 387.56 2225.73Q392.75 2216.76 401.24 2190.10Z"/><path d="M336.82 2340.90H261.06V2396.12H336.82ZM261.06 2460.55H336.82V2402.73H261.06ZM261.06 2467.16V2484.62Q261.06 2487.69 251.97 2492.29Q242.89 2496.90 231.56 2496.90H226.13V2319.90L262.95 2334.29H334.46L350.27 2316.83L381.42 2341.37Q380.24 2342.79 378.00 2344.20Q375.76 2345.62 372.22 2346.33V2481.79Q371.27 2483.68 361.60 2487.34Q351.92 2491.00 342.48 2491.00H336.82V2467.16ZM359.47 2509.40 378.82 2484.62Q378.82 2484.62 391.10 2493.95Q403.37 2503.27 414.22 2512.24Q412.57 2516.01 407.14 2516.01H189.79L187.90 2509.40Z"/></g>
+</g>
+<g id="sub" class="a" fill="#F6EEDF">
+<path d="M436,2066 V2560" stroke="#F6EEDF" stroke-width="1.4" opacity=".40"/>
+<g opacity=".78" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-weight="400" font-size="35" fill="#F6EEDF" text-anchor="middle"><text x="492" y="2092.0">新</text><text x="492" y="2148.0">岁</text><text x="492" y="2204.0">启</text><text x="492" y="2260.0">封</text><text x="492" y="2316.0">万</text><text x="492" y="2372.0">象</text><text x="492" y="2428.0">更</text><text x="492" y="2484.0">新</text></g>
+</g>
+<line id="bl" class="a" x1="200" y1="2700" x2="1800" y2="2700" stroke="#F6EEDF" stroke-width="2" opacity=".28"/>
+<g id="foot" class="a" fill="#F6EEDF">
+      <text x="200" y="2792" font-family="'Playfair Display',Georgia,serif" font-weight="400" font-size="78" letter-spacing="6">2027.01.01</text>
+      <text x="1000" y="2790" text-anchor="middle" font-family="'Noto Serif SC','Source Han Serif SC',serif" font-size="34" letter-spacing="10" opacity=".80">星期五 · 丙午年十一月廿四</text>
+      <text x="1800" y="2790" text-anchor="end" font-family="'Playfair Display',Georgia,serif" font-size="28" letter-spacing="12" opacity=".72">NEW YEAR&#8217;S DAY</text>
+    </g>
+  </svg>
+</div></div>
+<div id="bar">
+  <span>B07 烟火 · Three.js WebGL · 20×30cm · 300dpi · RGB</span>
+  <button id="replay">重播</button>
+  <button id="print">打印 / 存 PDF</button>
+</div>
+<script>
+(function(){
+  var canvas=document.getElementById('gl');
+  var poster=document.getElementById('poster');
+  var W=poster.clientWidth||2362, H=poster.clientHeight||3543;
+  var renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true, preserveDrawingBuffer:true});
+  renderer.setPixelRatio(1);
+  renderer.setSize(W,H,false);
+  var scene=new THREE.Scene();
+  var camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  var mat=new THREE.ShaderMaterial({
+    uniforms:{ uTime:{value:0.0}, uAspect:{value:2.0/3.0} },
+    vertexShader:'\nvarying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }\n',
+    fragmentShader:'\nprecision highp float;\nvarying vec2 vUv;\nuniform float uTime;\nuniform float uAspect;\n\nfloat hash(vec2 p){\n  p = fract(p*vec2(123.34, 456.21));\n  p += dot(p, p+45.32);\n  return fract(p.x*p.y);\n}\nfloat hash1(float n){ return fract(sin(n*127.1)*43758.5453); }\n\n// 一朵烟花：返回光的强度\n// 光轨按抛物线走：Q(s) = c + dir*rr*s - (0, G*s^2)，末端自然下垂。\n// 用两次不动点迭代把下垂量抬回去，反解真实角度与进度 s。\nvec3 burst(vec2 p, vec2 c, float R, float n, float seed, vec3 tint, vec3 tint2){\n  vec2 d = p - c;\n  d.x *= uAspect;\n  float G = 0.26 * R;                                  // 重力下垂量\n  float s0 = clamp(length(d)/R, 0.0, 1.3);\n  vec2 dd = d + vec2(0.0, G*s0*s0);\n  float s1 = clamp(length(dd)/R, 0.0, 1.3);\n  dd = d + vec2(0.0, G*s1*s1);\n  float r = length(dd);\n  float a = atan(dd.y, dd.x);\n\n  float seg = 6.2831853 / n;\n  float ia = floor(a/seg);\n  float fa = a/seg - ia - 0.5;\n  float rnd  = hash1(ia + seed);\n  float rnd2 = hash1(ia*1.7 + seed + 3.1);\n  float rr = R * (0.46 + 0.54*rnd);                    // 每条长度差得更多，彗星头散开\n  float s = r / rr;\n\n  float ad = abs(fa) * seg * r;                        // 到光轨中线的横向距离\n  float w = mix(0.0016, 0.0048, clamp(s, 0.0, 1.0)) * (0.70 + 0.60*rnd2);\n  float line  = smoothstep(w, w*0.25, ad);\n  float along = smoothstep(0.05, 0.22, s) * (1.0 - smoothstep(0.90, 1.04, s));\n  float bright = mix(0.18, 1.0, pow(clamp(s, 0.0, 1.0), 1.6));   // 末端最亮\n  float fl = 0.70 + 0.30*hash1(ia*13.0 + floor(s*46.0) + seed);  // 火花闪烁\n  float head = exp(-pow((s-0.95)/0.05, 2.0)) * exp(-pow(ad/(w*1.5), 2.0));\n  float halo = exp(-ad/(w*2.0)) * along * bright * 0.14;\n  float edge = smoothstep(0.50, 0.36, abs(fa));        // 段边界强制归零，消掉扇形台阶\n\n  float I = (line * along * bright * fl + head * 1.0) * edge;\n\n  vec3 col = mix(vec3(1.0,0.97,0.90), tint, smoothstep(0.10, 0.55, s));\n  col = mix(col, tint2, smoothstep(0.60, 1.0, s));\n\n  float core = exp(-r*R*34.0) * 0.28;                   // 爆心辉光\n  return col * (I + halo * edge) + tint * core;\n}\n\nvoid main(){\n  vec2 uv = vUv;\n  vec2 p = uv;\n\n  // ── 夜空：深靛，底部略暖（城市的灯）──\n  float y = 1.0 - uv.y;\n  vec3 col = mix(vec3(0.052,0.058,0.104), vec3(0.020,0.026,0.058), smoothstep(0.0, 1.0, y));\n  col += vec3(0.62,0.32,0.17) * exp(-y*5.2) * 0.20;\n\n  // 稀疏的星\n  vec2 gq = uv * vec2(46.0, 69.0);\n  vec2 gi = floor(gq);\n  vec2 gf = fract(gq) - 0.5;\n  float sh = hash(gi);\n  if (sh > 0.93) {\n    vec2 off = vec2(hash(gi+7.7), hash(gi+3.3)) - 0.5;\n    float sd = length(gf - off*0.6);\n    col += vec3(0.85,0.88,1.0) * smoothstep(0.06, 0.0, sd) * (sh-0.93)*9.0 * smoothstep(0.15,0.55,uv.y);\n  }\n\n  vec3 gold = vec3(1.00, 0.76, 0.36);\n  vec3 gold2= vec3(0.94, 0.40, 0.18);\n  vec3 rose = vec3(1.00, 0.54, 0.44);\n  vec3 rose2= vec3(0.78, 0.22, 0.30);\n  vec3 warm = vec3(1.00, 0.88, 0.66);\n  vec3 warm2= vec3(0.96, 0.58, 0.28);\n\n  // ── 三朵烟花：主朵居中偏上，副朵左上，小朵右上 ──\n  col += burst(p, vec2(0.52, 0.68), 0.235, 40.0,  3.0, gold, gold2) * 0.92;\n  col += burst(p, vec2(0.13, 0.87), 0.100, 21.0,  7.0, rose, rose2) * 0.62;\n  col += burst(p, vec2(0.86, 0.85), 0.078, 17.0, 11.0, warm, warm2) * 0.50;\n\n  // 烟：爆心下方的淡雾\n  col += vec3(0.48,0.34,0.30) * exp(-length((p-vec2(0.52,0.68))*vec2(uAspect,1.0))*4.6) * 0.12;\n\n  // 胶片颗粒\n  float g = hash(uv*vec2(1600.0,2400.0) + uTime);\n  col += (g-0.5)*0.036;\n\n  vec2 q = uv - 0.5;\n  col *= 1.0 - dot(q,q)*0.50;\n\n  gl_FragColor = vec4(pow(col, vec3(0.95)), 1.0);\n}\n'
+  });
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), mat));
+  renderer.render(scene,camera);
+  if(!window.gsap) return;
+  gsap.config({nullTargetWarn:false});
+  var tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  
+  var tt=0;
+  gsap.ticker.add(function(){ tt+=0.008; mat.uniforms.uTime.value=tt; renderer.render(scene,camera); });
+  tl.from('#poster #words',{opacity:0, y:30, duration:1.6, ease:'power3.out'})
+    .from('#poster #sub',  {opacity:0, y:24, duration:1.3}, '-=1.1')
+    .from('#poster #bl',   {scaleX:0, transformOrigin:'0% 50%', duration:1.2}, '-=0.6')
+    .from('#poster #foot', {opacity:0, y:24, duration:1.2}, '-=0.7');
+
+  document.getElementById('replay').onclick=function(){tl.restart();};
+  document.getElementById('print').onclick=function(){window.print();};
+  setTimeout(function(){ if(tl.progress()<1) tl.progress(1); },7000);
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) tl.progress(1);
+})();
+</script>
+</body>
+</html>
